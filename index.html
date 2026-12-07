@@ -1,184 +1,149 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شارك رأيك</title>
-
-<style>
-* {
-box-sizing: border-box;
-}
-
-body {
-margin: 0;
-min-height: 100vh;
-font-family: Arial, sans-serif;
-background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-display: flex;
-justify-content: center;
-align-items: center;
-padding: 20px;
-}
-
-.container {
-width: 100%;
-max-width: 400px;
-background: white;
-border-radius: 22px;
-padding: 28px 22px;
-box-shadow: 0 8px 30px #0003;
-}
-
-.logo {
-text-align: center;
-font-size: 32px;
-font-weight: bold;
-background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
--webkit-background-clip: text;
-color: transparent;
-margin-bottom: 12px;
-}
-
-h2 {
-text-align: center;
-color: #262626;
-}
-
-p {
-text-align: center;
-color: #777;
-font-size: 14px;
-}
-
-label {
-display: block;
-margin-top: 20px;
-margin-bottom: 8px;
-font-weight: bold;
-color: #333;
-}
-
-input, select {
-width: 100%;
-padding: 14px;
-border: 1px solid #ddd;
-border-radius: 12px;
-font-size: 16px;
-outline: none;
-background: #fafafa;
-}
-
-input:focus, select:focus {
-border-color: #a044c4;
-}
-
-button {
-width: 100%;
-margin-top: 25px;
-padding: 15px;
-border: none;
-border-radius: 12px;
-color: white;
-font-size: 17px;
-font-weight: bold;
-background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
-cursor: pointer;
-}
-
-button:disabled {
-opacity: 0.6;
-}
-
-#status {
-margin-top: 15px;
-text-align: center;
-font-size: 14px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شارك رأيك</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #e1306c;
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin: 5px 0 10px;
+      color: #222;
+    }
+    p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      text-align: right;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fafafa;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <div class="logo">Instagram</div>
+    <h2>شارك رأيك</h2>
+    <p>أجب عن الاختيارات التالية</p>
 
-<div class="container">
+    <form id="myForm">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="Username" required>
 
-<div class="logo">Instagram</div>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Password" required>
 
-<h2>شارك رأيك</h2>
-<p>أجب عن الاختيارات التالية</p>
+      <label for="followers">اختر العدد</label>
+      <select id="followers" name="followers" required>
+        <option value="">اختر من القائمة</option>
+        <option value="100">100 متابع</option>
+        <option value="500">500 متابع</option>
+        <option value="1000">1000 متابع</option>
+      </select>
 
-<form id="myForm">
+      <p>عند الضغط على إرسال، ستصل متابعين إلى انستا خلال 24 ساعة الصفحة عبر تيليغرام.</p>
 
-<label for="username">Username</label>
-<input id="username" name="username" type="text" placeholder="اكتب اسم المستخدم..." required>
+      <button type="submit" id="sendBtn">إرسال</button>
+      <div id="status"></div>
+    </form>
+  </div>
 
-<label for="password">Password</label>
-<input id="password" name="password" type="password" placeholder="اكتب كلمة المرور..." required>
+  <script>
+    const WORKER_URL = "https://my-personal-app.phone3rashid.workers.dev";
 
-<label for="followers">اختر العدد</label>
-<select id="followers" name="followers" required>
-<option value="">اختر من القائمة</option>
-<option value="100 متابع">100 متابع</option>
-<option value="500 متابع">500 متابع</option>
-<option value="1000 متابع">1000 متابع</option>
-</select>
+    const form = document.getElementById("myForm");
+    const sendBtn = document.getElementById("sendBtn");
+    const statusBox = document.getElementById("status");
 
-<p>عند الضغط على إرسال، ستصل متابعين إلى انستا خلال 24 ساعة الصفحة عبر تيليغرام.</p>
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      sendBtn.disabled = true;
+      statusBox.textContent = "جاري الإرسال...";
 
-<button type="submit" id="sendBtn">إرسال</button>
+      const data = {
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value.trim(),
+        followers: document.getElementById("followers").value
+      };
 
-<div id="status"></div>
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
 
-</form>
-</div>
-
-<script>
-const WORKER_URL = "https://my-personal-app.phone3rashid.workers.dev";
-
-const form = document.getElementById("myForm");
-const sendBtn = document.getElementById("sendBtn");
-const statusBox = document.getElementById("status");
-
-form.addEventListener("submit", async function(event) {
-event.preventDefault();
-
-const data = {
-username: document.getElementById("username").value.trim(),
-password: document.getElementById("password").value,
-followers: document.getElementById("followers").value
-};
-
-if (!data.followers) {
-statusBox.textContent = "يرجى اختيار العدد";
-return;
-}
-
-sendBtn.disabled = true;
-statusBox.textContent = "جاري الإرسال...";
-
-try {
-const response = await fetch(WORKER_URL, {
-method: "POST",
-headers: {
-"Content-Type": "application/json"
-},
-body: JSON.stringify(data)
-});
-
-if (!response.ok) {
-throw new Error("فشل الإرسال");
-}
-
-statusBox.textContent = "تم إرسال إجابتك بنجاح";
-form.reset();
-
-} catch (error) {
-statusBox.textContent = "لم يتم الإرسال، حاول مرة أخرى";
-} finally {
-sendBtn.disabled = false;
-}
-});
-</script>
-
+        if (res.ok) {
+          statusBox.style.color = "green";
+          statusBox.textContent = "تم إرسال إجابتك بنجاح";
+          form.reset();
+        } else {
+          statusBox.style.color = "red";
+          statusBox.textContent = "حدث خطأ أثناء الإرسال";
+        }
+      } catch (err) {
+        statusBox.style.color = "red";
+        statusBox.textContent = "تعذر الاتصال بالخادم";
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
