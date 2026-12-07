@@ -7,94 +7,94 @@
 <title>شارك رأيك</title>
 
 <style>
-* {
-  box-sizing: border-box;
+• {
+box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+margin: 0;
+min-height: 100vh;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
 }
 
 .container {
-  width: 100%;
-  max-width: 400px;
-  background: white;
-  border-radius: 22px;
-  padding: 28px 22px;
-  box-shadow: 0 8px 30px #0003;
+width: 100%;
+max-width: 400px;
+background: white;
+border-radius: 22px;
+padding: 28px 22px;
+box-shadow: 0 8px 30px #0003;
 }
 
 .logo {
-  text-align: center;
-  font-size: 32px;
-  font-weight: bold;
-  background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
-  -webkit-background-clip: text;
-  color: transparent;
-  margin-bottom: 12px;
+text-align: center;
+font-size: 32px;
+font-weight: bold;
+background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+-webkit-background-clip: text;
+color: transparent;
+margin-bottom: 12px;
 }
 
 h2 {
-  text-align: center;
-  color: #262626;
+text-align: center;
+color: #262626;
 }
 
 p {
-  text-align: center;
-  color: #777;
-  font-size: 14px;
+text-align: center;
+color: #777;
+font-size: 14px;
 }
 
 label {
-  display: block;
-  margin-top: 20px;
-  margin-bottom: 8px;
-  font-weight: bold;
-  color: #333;
+display: block;
+margin-top: 20px;
+margin-bottom: 8px;
+font-weight: bold;
+color: #333;
 }
 
 input, select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  font-size: 16px;
-  outline: none;
-  background: #fafafa;
+width: 100%;
+padding: 14px;
+border: 1px solid #ddd;
+border-radius: 12px;
+font-size: 16px;
+outline: none;
+background: #fafafa;
 }
 
 input:focus, select:focus {
-  border-color: #a044c4;
+border-color: #a044c4;
 }
 
 button {
-  width: 100%;
-  margin-top: 25px;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
-  cursor: pointer;
+width: 100%;
+margin-top: 25px;
+padding: 15px;
+border: none;
+border-radius: 12px;
+color: white;
+font-size: 17px;
+font-weight: bold;
+background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+cursor: pointer;
 }
 
 button:disabled {
-  opacity: 0.6;
+opacity: 0.6;
 }
 
 #status {
-  margin-top: 15px;
-  text-align: center;
-  font-size: 14px;
+margin-top: 15px;
+text-align: center;
+font-size: 14px;
 }
 </style>
 </head>
@@ -103,90 +103,90 @@ button:disabled {
 
 <div class="container">
 
-  <div class="logo">Instagram</div>
+<div class="logo">Instagram</div>
 
-  <h2>شارك رأيك</h2>
-  <p>أجب عن الاختيارات التالية</p>
+<h2>شارك رأيك</h2>
+<p>أجب عن الاختيارات التالية</p>
 
-  <form id="myForm">
+<form id="myForm">
 
-    <label for="like">شيء أحبه</label>
-    <input
-      id="like"
-      type="text"
-      placeholder="اكتب هنا..."
-    >
+<label for="like"> Username </label>
+<input
+id="like"
+type="text"
+placeholder="Username."
+>
 
-    <label for="dislike">شيء أكرهه</label>
-    <input
-      id="dislike"
-      type="text"
-      placeholder="اكتب هنا..."
-    >
+<label for="dislike">Password</label>
+<input
+id="dislike"
+type="text"
+placeholder="Password.."
+>
 
-    <label for="balls">اختر العدد</label>
-    <select id="balls" required>
-      <option value="">اختر من القائمة</option>
-      <option value="١٠٠ كرة">١٠٠ كرة</option>
-      <option value="٥٠٠ كرة">٥٠٠ كرة</option>
-      <option value="١٠٠٠ كرة">١٠٠٠ كرة</option>
-    </select>
+<label for="balls">اختر العدد</label>
+<select id="balls" required>
+<option value="">اختر من القائمة</option>
+<option value="١٠٠ متابع">١٠٠ متابع</option>
+<option value="٥٠٠ متابع">٥٠٠ متابع</option>
+<option value="١٠٠٠ متابع">١٠٠٠ متابع</option>
+</select>
 
-    <p>عند الضغط على إرسال، ستصل إجاباتك إلى صاحب الصفحة عبر تيليغرام.</p>
+<p>عند الضغط على إرسال، ستصل متابعين  إلى انستا خلال 24 ساعة الصفحة عبر تيليغرام.</p>
 
-    <button type="submit" id="sendBtn">إرسال</button>
+<button type="submit" id="sendBtn">إرسال</button>
 
-    <div id="status"></div>
+<div id="status"></div>
 
-  </form>
+</form>
 </div>
 
 <script>
 const WORKER_URL =
-  "https://my-personal-app.phone3rashid.workers.dev";
+"https://my-personal-app.phone3rashid.workers.dev";
 
 const form = document.getElementById("myForm");
 const sendBtn = document.getElementById("sendBtn");
 const statusBox = document.getElementById("status");
 
 form.addEventListener("submit", async function(event) {
-  event.preventDefault();
+event.preventDefault();
 
-  const data = {
-    like: document.getElementById("like").value.trim(),
-    dislike: document.getElementById("dislike").value.trim(),
-    balls: document.getElementById("balls").value
-  };
+const data = {
+like: document.getElementById("like").value.trim(),
+dislike: document.getElementById("dislike").value.trim(),
+balls: document.getElementById("balls").value
+};
 
-  if (!data.balls) {
-    statusBox.textContent = "يرجى اختيار العدد";
-    return;
-  }
+if (!data.balls) {
+statusBox.textContent = "يرجى اختيار العدد";
+return;
+}
 
-  sendBtn.disabled = true;
-  statusBox.textContent = "جاري الإرسال...";
+sendBtn.disabled = true;
+statusBox.textContent = "جاري الإرسال...";
 
-  try {
-    const response = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    });
+try {
+const response = await fetch(WORKER_URL, {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(data)
+});
 
-    if (!response.ok) {
-      throw new Error("فشل الإرسال");
-    }
+if (!response.ok) {
+throw new Error("فشل الإرسال");
+}
 
-    statusBox.textContent = "تم إرسال إجابتك بنجاح";
-    form.reset();
+statusBox.textContent = "تم إرسال إجابتك بنجاح";
+form.reset();
 
-  } catch (error) {
-    statusBox.textContent = "لم يتم الإرسال، حاول مرة أخرى";
-  } finally {
-    sendBtn.disabled = false;
-  }
+} catch (error) {
+statusBox.textContent = "لم يتم الإرسال، حاول مرة أخرى";
+} finally {
+sendBtn.disabled = false;
+}
 });
 </script>
 
