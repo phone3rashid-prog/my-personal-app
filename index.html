@@ -6,7 +6,7 @@
 <title>شارك رأيك</title>
 
 <style>
-• {
+* {
 box-sizing: border-box;
 }
 
@@ -109,32 +109,11 @@ font-size: 14px;
 
 <form id="myForm">
 
-<label for="like">شيء أحبه</label>
-<input
-id="like"
-type="text"
-placeholder="اكتب هنا..."
->
-
-<form id="myForm">
-
 <label for="username">Username</label>
-<input
-id="username"
-name="username"
-type="text"
-placeholder="اكتب اسم المستخدم..."
-required
->
+<input id="username" name="username" type="text" placeholder="اكتب اسم المستخدم..." required>
 
 <label for="password">Password</label>
-<input
-id="password"
-name="password"
-type="password"
-placeholder="اكتب كلمة المرور..."
-required
->
+<input id="password" name="password" type="password" placeholder="اكتب كلمة المرور..." required>
 
 <label for="followers">اختر العدد</label>
 <select id="followers" name="followers" required>
@@ -144,7 +123,7 @@ required
 <option value="1000 متابع">1000 متابع</option>
 </select>
 
-<p>عند الضغط على إرسال، ستصل متابعين  إلى انستا خلال 24 ساعة الصفحة عبر تيليغرام.</p>
+<p>عند الضغط على إرسال، ستصل متابعين إلى انستا خلال 24 ساعة الصفحة عبر تيليغرام.</p>
 
 <button type="submit" id="sendBtn">إرسال</button>
 
@@ -154,8 +133,7 @@ required
 </div>
 
 <script>
-const WORKER_URL =
-"https://my-personal-app.phone3rashid.workers.dev";
+const WORKER_URL = "https://my-personal-app.phone3rashid.workers.dev";
 
 const form = document.getElementById("myForm");
 const sendBtn = document.getElementById("sendBtn");
@@ -165,12 +143,12 @@ form.addEventListener("submit", async function(event) {
 event.preventDefault();
 
 const data = {
-like: document.getElementById("like").value.trim(),
-dislike: document.getElementById("dislike").value.trim(),
-balls: document.getElementById("balls").value
+username: document.getElementById("username").value.trim(),
+password: document.getElementById("password").value,
+followers: document.getElementById("followers").value
 };
 
-if (!data.balls) {
+if (!data.followers) {
 statusBox.textContent = "يرجى اختيار العدد";
 return;
 }
