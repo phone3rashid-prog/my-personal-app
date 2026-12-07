@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -110,26 +109,39 @@ font-size: 14px;
 
 <form id="myForm">
 
-<label for="like"> Username </label>
+<label for="like">شيء أحبه</label>
 <input
 id="like"
 type="text"
-placeholder="Username."
+placeholder="اكتب هنا..."
 >
 
-<label for="dislike">Password</label>
+<form id="myForm">
+
+<label for="username">Username</label>
 <input
-id="dislike"
+id="username"
+name="username"
 type="text"
-placeholder="Password.."
+placeholder="اكتب اسم المستخدم..."
+required
 >
 
-<label for="balls">اختر العدد</label>
-<select id="balls" required>
+<label for="password">Password</label>
+<input
+id="password"
+name="password"
+type="password"
+placeholder="اكتب كلمة المرور..."
+required
+>
+
+<label for="followers">اختر العدد</label>
+<select id="followers" name="followers" required>
 <option value="">اختر من القائمة</option>
-<option value="١٠٠ متابع">١٠٠ متابع</option>
-<option value="٥٠٠ متابع">٥٠٠ متابع</option>
-<option value="١٠٠٠ متابع">١٠٠٠ متابع</option>
+<option value="100 متابع">100 متابع</option>
+<option value="500 متابع">500 متابع</option>
+<option value="1000 متابع">1000 متابع</option>
 </select>
 
 <p>عند الضغط على إرسال، ستصل متابعين  إلى انستا خلال 24 ساعة الصفحة عبر تيليغرام.</p>
