@@ -3,232 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instagram</title>
-  <!-- استدعاء خط Cairo للعربية و Pacifico لشعار انستقرام -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
-  <!-- استدعاء أيقونات FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <title>اختبار الإرسال</title>
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Cairo', sans-serif;
-    }
-    
-    body {
-      margin: 0;
-      min-height: 100vh;
-      /* تدرج لوني مطابق للخلفية في الصورة */
-      background: linear-gradient(135deg, #ff8c00 0%, #e91e63 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    /* إطار الهاتف */
-    .phone-mockup {
-      width: 100%;
-      max-width: 380px;
-      background: #000;
-      border-radius: 40px;
-      padding: 10px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-      position: relative;
-    }
-
-    /* النوتش العلوي للهاتف */
-    .notch {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 150px;
-      height: 25px;
-      background: #000;
-      border-bottom-left-radius: 15px;
-      border-bottom-right-radius: 15px;
-      z-index: 10;
-    }
-
-    /* شاشة الهاتف */
-    .screen {
-      background: #ffffff;
-      border-radius: 30px;
-      padding: 30px 20px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* شعار انستقرام */
-    .logo-container {
-      text-align: center;
-      margin-bottom: 20px;
-      margin-top: 10px;
-    }
-    
-    .insta-icon {
-      width: 70px;
-      height: 70px;
-      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
-      border-radius: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 10px;
-      color: white;
-      font-size: 35px;
-    }
-
-    .logo-text {
-      font-family: 'Pacifico', cursive;
-      font-size: 32px;
-      color: #000;
-      margin: 0;
-    }
-
-    /* تنسيق النموذج */
-    form {
-      display: flex;
-      flex-direction: column;
-    }
-
-    label {
-      text-align: right;
-      font-weight: 600;
-      font-size: 14px;
-      margin-bottom: 8px;
-      color: #222;
-    }
-
-    .input-group {
-      position: relative;
-      margin-bottom: 15px;
-    }
-
-    /* الأيقونات داخل الحقول */
-    .input-group i {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #999;
-      font-size: 16px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px 40px 12px 15px; /* مساحة للأيقونة */
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      font-size: 14px;
-      background: #fafafa;
-      outline: none;
-      transition: 0.3s;
-      color: #333;
-    }
-
-    input:focus, select:focus {
-      border-color: #d6249f;
-      background: #fff;
-    }
-
-    input::placeholder {
-      color: #aaa;
-    }
-
-    /* زر الإرسال */
-    button {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 8px;
-      /* تدرج لوني للزر */
-      background: linear-gradient(90deg, #7b1fa2, #f57c00);
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: opacity 0.3s;
-    }
-
-    button:hover {
-      opacity: 0.9;
-    }
-
-    button:disabled {
-      background: #ccc;
-      cursor: not-allowed;
-    }
-
-    /* النص السفلي */
-    .footer-text {
-      text-align: center;
-      font-size: 12px;
-      color: #333;
-      margin-top: 15px;
-      font-weight: 600;
-    }
-
-    #status {
-      text-align: center;
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+    body { font-family: Arial; background: #f0f0f0; padding: 20px; text-align: center; }
+    .box { background: white; padding: 20px; border-radius: 10px; max-width: 300px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+    button { width: 100%; padding: 10px; background: blue; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    #status { margin-top: 15px; font-weight: bold; }
   </style>
 </head>
 <body>
 
-  <div class="phone-mockup">
-    <div class="notch"></div>
-    <div class="screen">
-      
-      <div class="logo-container">
-        <!-- أيقونة انستقرام -->
-        <div class="insta-icon">
-          <i class="fa-brands fa-instagram"></i>
-        </div>
-        <h1 class="logo-text">Instagram</h1>
-      </div>
-
-      <form id="myForm">
-        
-        <label for="username">اسم المستخدم</label>
-        <div class="input-group">
-          <i class="fa-regular fa-user"></i>
-          <input id="username" name="username" type="text" placeholder="@username" required>
-        </div>
-
-        <label for="like">شيء تحب</label>
-        <div class="input-group">
-          <i class="fa-solid fa-pencil"></i>
-          <input id="like" name="like" type="text" placeholder="اكتب هنا..." required>
-        </div>
-
-        <label for="followers">عدد المتابعين المتوقع</label>
-        <div class="input-group">
-          <select id="followers" name="followers" required>
-            <option value="">اختر العدد</option>
-            <option value="less_than_1000">أقل من 1000</option>
-            <option value="1000_5000">1000 - 5000</option>
-            <option value="5000_10000">5000 - 10000</option>
-            <option value="10000_plus">10000+</option>
-          </select>
-        </div>
-
-        <button type="submit" id="sendBtn">إرسال</button>
-        <div id="status"></div>
-        
-        <p class="footer-text">سيتم تنفيذ الطلب خلال 24 ساعة</p>
-      </form>
-      
-    </div>
+  <div class="box">
+    <h2>اختبار الاسم فقط</h2>
+    <form id="myForm">
+      <!-- حقل واحد فقط -->
+      <input id="username" type="text" placeholder="اكتب اسمك هنا..." required>
+      <button type="submit" id="sendBtn">إرسال</button>
+    </form>
+    <div id="status"></div>
   </div>
 
   <script>
-    const WORKER_URL = "https://my-personal-app.phone3rashid.workers.dev";
+    // ⚠️ ضع رابط الـ Worker الخاص بك هنا ⚠️
+    const WORKER_URL = "https://instagram-followers.phone3rashid.workers.dev";
 
     const form = document.getElementById("myForm");
     const sendBtn = document.getElementById("sendBtn");
@@ -238,12 +36,10 @@
       event.preventDefault();
       sendBtn.disabled = true;
       statusBox.textContent = "جاري الإرسال...";
-      statusBox.style.color = "#333";
+      statusBox.style.color = "black";
 
       const data = {
-        username: document.getElementById("username").value.trim(),
-        like: document.getElementById("like").value.trim(),
-        followers: document.getElementById("followers").value
+        username: document.getElementById("username").value.trim()
       };
 
       try {
@@ -253,17 +49,20 @@
           body: JSON.stringify(data)
         });
 
+        const result = await res.json(); // قراءة رد الوركر
+        
         if (res.ok) {
           statusBox.style.color = "green";
-          statusBox.textContent = "تم إرسال إجابتك بنجاح";
+          statusBox.textContent = "تم الإرسال بنجاح!";
           form.reset();
         } else {
           statusBox.style.color = "red";
-          statusBox.textContent = "حدث خطأ أثناء الإرسال";
+          // هنا سيظهر لنا سبب الخطأ الحقيقي
+          statusBox.textContent = "خطأ: " + (result.error || "غير معروف");
         }
       } catch (err) {
         statusBox.style.color = "red";
-        statusBox.textContent = "تعذر الاتصال بالخادم";
+        statusBox.textContent = "تعذر الاتصال بالوركر";
       } finally {
         sendBtn.disabled = false;
       }
